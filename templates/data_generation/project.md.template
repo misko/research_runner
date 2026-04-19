@@ -1,0 +1,79 @@
+---
+name: <PROJECT_SLUG>
+description: <one-line: dataset purpose and target audience>
+project_type: data_generation
+format_version: v2
+repo: <git URL>
+default_branch: main
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+goals:
+  - "dataset_size_quality_score >= <value>"
+  - "mean_annotation_quality >= <value>"
+  - "release_count >= <N>"
+backends:
+  preferred: [local]
+  acceptable: [local]
+resource_requirements:
+  min_cpu: 4
+  min_ram_gb: 16
+  needs_internet: true
+runtime:
+  python_version: "3.10+"
+  venv_path: ".venv"
+  requirements_file: "requirements.txt"
+  setup_command: "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
+  python_executable: ".venv/bin/python"
+read_only_paths:
+  - eval/
+  - releases/                       # releases are immutable once cut
+modifiable_paths:
+  - src/
+  - annotate.py
+  - scrape.py
+experiment_module:
+  path: annotate.py
+  interface: src/annotate_iface.py
+  overridable_methods: [policy, prompt_template, parse_response, quality_filter]
+  frozen_methods: [load_sources, write_release, compute_quality_metric]
+allowed_train_flags: [--exp, --resume_from, --dry-run]
+allowed_env: [OPENAI_API_KEY, ANTHROPIC_API_KEY, HUGGINGFACE_TOKEN]
+headline_metric: dataset_size_quality_score
+slow_sanity_allowed: false
+banned_experiments: []  # workspace defaults inherited; add data_generation-specific extensions here
+audit_severity_overrides: {}
+tags: [#project, #data-generation]
+derived_from_spec_hash: "ecae96d07a30c0b1"
+---
+
+# <Project Name>
+
+## Overview
+<What dataset, for whom, why.>
+
+## Annotation policy
+<High-level: what's being annotated, by what (LLM/human/hybrid), with what quality signal.>
+
+## Headline metric
+<dataset_size_quality_score formula and rationale.>
+
+## Source corpus
+<Where sources come from. URLs, datasets, APIs, rate limits.>
+
+## Quality eval
+<How `eval.py` measures annotation quality on the held-out sample. What sample size, what reference.>
+
+## Releases
+- `vYYYYMMDD` — <one-line summary of what changed vs parent>
+
+## Resource notes
+<Rate limits, API quotas, network requirements.>
+
+## Papers
+- [[<hash9>-<slug>]] — <why relevant>
+
+## Frontier
+See [[current_frontier]].
+
+## Project log
+See [[log]].

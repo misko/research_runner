@@ -1,0 +1,64 @@
+---
+name: <PROJECT_SLUG>
+description: <one-line project description>
+project_type: <ml_training | data_generation | paper_recreation | benchmark_comparison>
+format_version: v1
+repo: <git URL>
+default_branch: main
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+goals:
+  - "<metric_name> <op> <value> [at <condition>]"
+backends:
+  preferred: [local]
+  acceptable: [local]
+resource_requirements:
+  min_gpu_mem_gb: <N>
+  min_ram_gb: <N>
+read_only_paths:
+  - eval/
+  - train.py
+modifiable_paths:
+  - src/
+  - baseline.py
+experiment_module:
+  path: <src/module.py>
+  interface: <src/module_iface.py>
+  overridable_methods: []
+  frozen_methods: []
+allowed_train_flags: [--exp, --resume_from, --seed]
+allowed_env: [CUDA_VISIBLE_DEVICES]
+headline_metric: <metric_name>
+slow_sanity_allowed: false
+banned_experiments: []  # workspace defaults inherited from project_format.md
+audit_severity_overrides: {}  # e.g., {"prediction_miss": "WARN"} per [[research_runner]] §9
+tags: [#project]
+derived_from_spec_hash: "4cda8fe39f98198b"
+---
+
+# <Project Name>
+
+## Overview
+<One paragraph: what this project is trying to accomplish.>
+
+## Architecture
+<How `src/` is organized; what an experiment typically modifies.>
+
+## Headline metric
+<The single number that defines progress and why this metric.>
+
+## Baseline
+<Current reference number on `default_branch` and how to reproduce.>
+
+## Resource notes
+<GPU memory budget, expected run time, anything special the Runner needs to know.>
+
+## Papers
+<Wikilinks to relevant papers in [[../papers/index|workspace papers]].>
+- [[<hash9>-<slug>]] — <why relevant>
+
+## Project log
+See [[log|project log]] for chronological events.
+
+## Frontier
+See [[current_frontier]] for current best result and next-best experiments.

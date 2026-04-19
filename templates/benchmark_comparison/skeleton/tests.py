@@ -1,0 +1,34 @@
+"""Project-level smoke test for benchmark_comparison projects."""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+def smoke_test() -> int:
+    project_root = Path(__file__).parent
+    with tempfile.TemporaryDirectory() as tmp:
+        run_dir = Path(tmp) / "results" / "smoke"
+        env = os.environ.copy()
+        env["RUNNER_RUN_DIR"] = str(run_dir)
+        env["RUNNER_EXPERIMENT_ID"] = "smoke"
+        env["RUNNER_RUN_ID"] = "smoke"
+        subprocess.run([sys.executable, str(project_root / "benchmark.py"), "--exp", "smoke"],
+                       env=env, check=True, timeout=60)
+        m = json.loads((run_dir / "metrics.json").read_text())
+        if m.get("headline", {}).get("name") != "aggregate_score":
+            print("headline.name must be 'aggregate_score'", file=sys.stderr)
+            return 1
+        if not (run_dir / "scores.json").exists():
+            print("scores.json grid missing", file=sys.stderr)
+            return 1
+        print(f"smoke test passed: aggregate_score={m['headline']['value']}")
+        return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(smoke_test())

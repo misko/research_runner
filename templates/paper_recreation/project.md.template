@@ -1,0 +1,85 @@
+---
+name: <PROJECT_SLUG>
+description: <one-line: which paper, which result>
+project_type: paper_recreation
+format_version: v2
+repo: <git URL>
+default_branch: main
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+reference_paper: [[<hash9>-<slug>]]   # wikilink to workspace papers/ — REQUIRED
+goals:
+  - "gap_to_paper_<headline_metric_name> <= <threshold>"
+backends:
+  preferred: [local]
+  acceptable: [local]
+resource_requirements:
+  min_gpu_mem_gb: <N>
+  min_ram_gb: <N>
+runtime:
+  python_version: "3.10+"
+  venv_path: ".venv"
+  requirements_file: "requirements.txt"
+  setup_command: "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
+  python_executable: ".venv/bin/python"
+read_only_paths:
+  - eval/
+  - target_metrics.json             # the paper's reported numbers — IMMUTABLE
+  - reference_paper.md
+  - train.py
+modifiable_paths:
+  - src/
+  - baseline.py
+experiment_module:
+  path: src/model.py
+  interface: src/model_iface.py
+  overridable_methods: [forward, init_weights, tokenize, data_loader, optimizer_config]
+  frozen_methods: [evaluate, compare_to_paper, gap_metric]
+allowed_train_flags: [--exp, --resume_from, --seed, --stage]
+allowed_env: [CUDA_VISIBLE_DEVICES, PYTORCH_CUDA_ALLOC_CONF]
+headline_metric: gap_to_paper_<metric_name>
+slow_sanity_allowed: false
+banned_experiments: []  # workspace defaults inherited
+audit_severity_overrides: {}
+tags: [#project, #paper-recreation]
+derived_from_spec_hash: "3b37d26cbaaf9f1a"
+---
+
+# <Project Name>
+
+## Reference paper
+
+[[<hash9>-<slug>]] — <one-line summary of what we're reproducing>
+
+## What we're reproducing
+
+<Specific result, table number, figure: e.g., "Table 3 row 'Transformer-base': BLEU 27.3 on WMT EN-DE 2014".>
+
+## Target metrics
+
+See `target_metrics.json` (immutable). Headline:
+
+- `<metric>` = `<paper_value>`
+
+## Fidelity stages
+
+1. Architecture match — <criteria>
+2. Training-loop match — <criteria>
+3. Data match — <criteria>
+4. Final-number match — gap_to_paper_<metric> ≤ <threshold>
+
+Current stage: <N>.
+
+## Known deviations from the paper
+
+<Things we cannot reproduce exactly and why. Each deviation is a hypothesis about where the gap will come from.>
+
+## Resource notes
+
+<Compute budget vs paper's reported budget. If significantly less, document the implications.>
+
+## Frontier
+See [[current_frontier]].
+
+## Project log
+See [[log]].

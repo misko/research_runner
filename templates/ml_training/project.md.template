@@ -1,0 +1,70 @@
+---
+name: <PROJECT_SLUG>
+description: <one-line project description>
+project_type: ml_training
+format_version: v2
+repo: <git URL>
+default_branch: main
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+goals:
+  - "val_loss <= <value> at step <step> on <hardware>"
+backends:
+  preferred: [local]
+  acceptable: [local]
+resource_requirements:
+  min_gpu_mem_gb: 24
+  min_ram_gb: 32
+runtime:
+  python_version: "3.10+"
+  venv_path: ".venv"
+  requirements_file: "requirements.txt"
+  setup_command: "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
+  python_executable: ".venv/bin/python"
+read_only_paths:
+  - eval/
+  - train.py
+  - tests.py
+modifiable_paths:
+  - src/
+  - baseline.py
+experiment_module:
+  path: src/model.py
+  interface: src/model_iface.py
+  overridable_methods: [forward, init_weights, grad_step, schedule, data_loader]
+  frozen_methods: [save_checkpoint, log, eval_step]
+allowed_train_flags: [--exp, --resume_from, --seed]
+allowed_env: [CUDA_VISIBLE_DEVICES, PYTORCH_CUDA_ALLOC_CONF]
+headline_metric: val_loss
+slow_sanity_allowed: false
+banned_experiments: []  # inherits workspace defaults; add project-specific extensions here (never shorten)
+audit_severity_overrides: {}
+tags: [#project, #ml-training]
+derived_from_spec_hash: "e323f4ff5f66fe2f"
+---
+
+# <Project Name>
+
+## Overview
+<One paragraph: what this project is trying to accomplish.>
+
+## Architecture
+<How `src/` is organized; what an experiment typically modifies.>
+
+## Headline metric
+<The single number that defines progress and why this metric.>
+
+## Baseline
+<Current reference number on `default_branch` and how to reproduce.>
+
+## Resource notes
+<GPU memory budget, expected run time, anything special the Runner needs to know.>
+
+## Papers
+- [[<hash9>-<slug>]] — <why relevant>
+
+## Frontier
+See [[current_frontier]].
+
+## Project log
+See [[log]].

@@ -1,0 +1,78 @@
+---
+name: <PROJECT_SLUG>
+description: <one-line: which models, which datasets, what aggregate>
+project_type: benchmark_comparison
+format_version: v2
+repo: <git URL>
+default_branch: main
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+goals:
+  - "aggregate_score >= <value>"
+  - "model_count >= <N>"
+  - "dataset_count >= <M>"
+backends:
+  preferred: [local]
+  acceptable: [local]
+resource_requirements:
+  min_gpu_mem_gb: <N>
+  min_ram_gb: <N>
+runtime:
+  python_version: "3.10+"
+  venv_path: ".venv"
+  requirements_file: "requirements.txt"
+  setup_command: "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
+  python_executable: ".venv/bin/python"
+read_only_paths:
+  - benchmark.py                    # the eval harness — only iface-update branches modify
+  - adapters/                       # the ABC
+modifiable_paths:
+  - models/                         # model adapters added per experiment
+  - datasets/                       # dataset wrappers added per experiment
+experiment_module:
+  paths:                            # multi-module: an experiment may add a model OR a dataset
+    - path: models/                 # writing a NEW <model_name>/ subdir is OK; modifying others is not
+      interface: adapters/adapter_iface.py
+      overridable_methods: [load, predict, cleanup]
+      frozen_methods: []
+    - path: datasets/
+      interface: datasets/_iface.py
+      overridable_methods: [load_split, score_item]
+      frozen_methods: []
+allowed_train_flags: [--exp, --models, --datasets, --resume_from]
+allowed_env: [CUDA_VISIBLE_DEVICES, OPENAI_API_KEY, ANTHROPIC_API_KEY, HF_TOKEN]
+headline_metric: aggregate_score
+slow_sanity_allowed: true           # benchmark grids are often slow
+banned_experiments: []
+audit_severity_overrides: {}
+tags: [#project, #benchmark-comparison]
+derived_from_spec_hash: "450666ba15e17760"
+---
+
+# <Project Name>
+
+## Overview
+<What's being compared, why, what aggregate.>
+
+## Models
+<Currently in the comparison. As models are added, the Analyzer updates this list.>
+- <model_name> — <one-line>
+
+## Datasets
+<Currently in the comparison.>
+- <dataset_name> — <one-line>
+
+## Aggregation
+<How `benchmark.py::aggregate` combines per-(model,dataset) scores into the headline. Why this aggregation.>
+
+## Eval harness
+<How `benchmark.py` runs each model on each dataset; rate limits; cost considerations.>
+
+## Resource notes
+<API quotas, GPU memory per model, total cost of a full sweep.>
+
+## Frontier
+See [[current_frontier]].
+
+## Project log
+See [[log]].

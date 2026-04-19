@@ -1,0 +1,176 @@
+{
+  "_comment": "Manifest of derived-from relationships per Principle #9 + the audits/2026-04-17/spec_audit.md §13 regen-discipline recommendation. tools/regen.py uses this to detect stale derived files. Each entry maps a derived file to its source(s). Hash = sha256 of concatenated source contents.",
+
+  "derivations": [
+    {
+      "derived": "project_format-audit.py",
+      "sources": ["project_format.md"],
+      "principle": 9,
+      "comment": "Paired audit script for project_format.md."
+    },
+    {
+      "derived": "papers/paper_format-audit.py",
+      "sources": ["papers/paper_format.md"],
+      "principle": 9
+    },
+    {
+      "derived": "templates/ml_training/experiment_format-audit.py",
+      "sources": ["templates/ml_training/experiment_format.md"],
+      "principle": 9
+    },
+    {
+      "derived": "templates/data_generation/experiment_format-audit.py",
+      "sources": ["templates/data_generation/experiment_format.md"],
+      "principle": 9
+    },
+    {
+      "derived": "templates/paper_recreation/experiment_format-audit.py",
+      "sources": ["templates/paper_recreation/experiment_format.md"],
+      "principle": 9
+    },
+    {
+      "derived": "templates/benchmark_comparison/experiment_format-audit.py",
+      "sources": ["templates/benchmark_comparison/experiment_format.md"],
+      "principle": 9
+    },
+
+    {
+      "derived": "roles/re_researchengineer.md",
+      "sources": ["research_runner.md"],
+      "comment": "Role spec, post-Phase-0 source of truth for RE behavior. Refresh when research_runner.md §2 (principles), §3.5 (project anatomy), §3.9 (IDs), or §10 (banned) changes."
+    },
+    {
+      "derived": "roles/runner.md",
+      "sources": ["research_runner.md", "queue/README.md", "backends/backend_interface.md"],
+      "comment": "Runner role consumes queue + backend interfaces."
+    },
+    {
+      "derived": "roles/analyzer.md",
+      "sources": ["research_runner.md", "queue/README.md"]
+    },
+    {
+      "derived": "roles/auditor.md",
+      "sources": ["research_runner.md"],
+      "comment": "Phase 2 LLM Auditor role. Phase 1 lives in paired audit scripts."
+    },
+    {
+      "derived": "queue/README.md",
+      "sources": ["research_runner.md"],
+      "comment": "Queue protocol. Source-of-truth post-Phase-0."
+    },
+    {
+      "derived": "backends/backend_interface.md",
+      "sources": ["research_runner.md"],
+      "comment": "Backend ABC. Source-of-truth post-Phase-0."
+    },
+
+    {
+      "derived": "papers/index.md",
+      "sources": ["papers/paper_format.md"],
+      "comment": "MOC; structure derives from paper_format. Content (paper entries) is operational and excluded from hash."
+    },
+    {
+      "derived": "papers/_templates/paper.md.template",
+      "sources": ["papers/paper_format.md"]
+    },
+
+    {
+      "derived": "templates/index.md",
+      "sources": ["research_runner.md"],
+      "comment": "MOC for project types."
+    },
+    {
+      "derived": "templates/ml_training/README.md",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "templates/ml_training/project.md.template",
+      "sources": ["project_format.md", "templates/ml_training/project_format.md"]
+    },
+    {
+      "derived": "templates/ml_training/experiment_format.md",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "templates/ml_training/project_format.md",
+      "sources": ["project_format.md"]
+    },
+    {
+      "derived": "templates/data_generation/README.md",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "templates/data_generation/project.md.template",
+      "sources": ["project_format.md", "templates/data_generation/project_format.md"]
+    },
+    {
+      "derived": "templates/data_generation/experiment_format.md",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "templates/data_generation/project_format.md",
+      "sources": ["project_format.md"]
+    },
+    {
+      "derived": "templates/paper_recreation/README.md",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "templates/paper_recreation/project.md.template",
+      "sources": ["project_format.md", "templates/paper_recreation/project_format.md"]
+    },
+    {
+      "derived": "templates/paper_recreation/experiment_format.md",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "templates/paper_recreation/project_format.md",
+      "sources": ["project_format.md"]
+    },
+    {
+      "derived": "templates/benchmark_comparison/README.md",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "templates/benchmark_comparison/project.md.template",
+      "sources": ["project_format.md", "templates/benchmark_comparison/project_format.md"]
+    },
+    {
+      "derived": "templates/benchmark_comparison/experiment_format.md",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "templates/benchmark_comparison/project_format.md",
+      "sources": ["project_format.md"]
+    },
+
+    {
+      "derived": "_templates/index.md",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "_templates/paper.md.template",
+      "sources": ["papers/paper_format.md"]
+    },
+    {
+      "derived": "_templates/project.md.template",
+      "sources": ["project_format.md"]
+    },
+    {
+      "derived": "_templates/experiment-summary.md.template",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "_templates/audit-finding.md.template",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "_templates/frontier.md.template",
+      "sources": ["research_runner.md"]
+    },
+    {
+      "derived": "_templates/proposal.md.template",
+      "sources": ["research_runner.md"]
+    }
+  ]
+}

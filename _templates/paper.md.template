@@ -1,0 +1,41 @@
+<!-- Convenience copy. Master at [[../papers/_templates/paper.md.template]]. Keep in sync. -->
+---
+id: "<HASH9>"
+title: "<Paper Title>"
+authors: [<Last1>, <Last2>]
+year: <YYYY>
+venue: <venue>
+url: <url>
+keywords: [<keyword1>, <keyword2>]
+projects: []
+cites_internal: []
+cited_by_internal: []
+implementations: []
+tags: [#paper]
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+derived_from_spec_hash: "70459c106dfb3b95"
+---
+
+# <Paper Title>
+
+## Summary
+<≤3 sentences>
+
+## Key contributions
+- <bullet>
+
+## Relevance to our projects
+- [[<project-slug>]] — <how>
+
+## Internal citations
+- [[<hash9>-<slug>]] — <where>
+
+## Cited by
+- [[<hash9>-<slug>]] — <where>
+
+## Open questions
+- <question>
+
+## Notes
+<free-form>

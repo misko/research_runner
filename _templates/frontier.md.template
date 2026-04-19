@@ -1,0 +1,51 @@
+---
+name: current-frontier-<PROJECT_SLUG>
+description: Living frontier document for <PROJECT>. Updated by the Analyzer after every result that changes the frontier.
+tags: [#frontier, #project]
+project: <PROJECT_SLUG>
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+last_updated_by_run: <run_id>
+derived_from_spec_hash: "a83fdb6c0bd3797f"
+---
+
+# Current Frontier — <Project Name>
+
+## Current best result
+
+- **Metric**: `<headline_metric>` = `<value>`
+- **Experiment**: [[<hash9>-<slug>]]
+- **Run**: <run_id>
+- **Date**: <YYYY-MM-DD>
+
+## Top 3 open questions
+
+1. <Question 1>
+2. <Question 2>
+3. <Question 3>
+
+## Top 3 next-best experiments
+
+In priority order. The RE-ResearchEngineer reads this when picking the next experiment.
+
+1. **<short title>** — <one-paragraph rationale> (parent: [[<hash9>-<slug>]])
+2. **<short title>** — <rationale>
+3. **<short title>** — <rationale>
+
+## Confirmed dead ends
+
+Experiments that conclusively did not work. Prevents re-trying.
+
+- [[<hash9>-<slug>]] — <one-line conclusion>
+
+## Open papers worth ingesting
+
+Papers we've seen referenced but haven't ingested yet. Wikilinks once ingested.
+
+- "<Title>" (<Authors> <Year>) — <why relevant>
+
+## Recent activity
+
+(Updated by the Analyzer on each result. Top 5 most recent.)
+
+- <YYYY-MM-DD> — [[<hash9>-<slug>]] — <one-line summary>

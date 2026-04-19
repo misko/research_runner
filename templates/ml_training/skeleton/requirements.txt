@@ -1,0 +1,5 @@
+# Project base requirements (v2 runtime contract).
+# Add deps your train.py / eval.py / etc. need here. The Runner's pre-dispatch
+# setup_command does `pip install -r requirements.txt` into the project venv.
+# Per-experiment extras go in the experiment's summary.md::additional_requirements.
+

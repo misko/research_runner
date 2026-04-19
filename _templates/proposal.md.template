@@ -1,0 +1,51 @@
+---
+proposal_id: "<HASH9>"
+slug: <kebab-slug>
+project: <PROJECT_SLUG>
+proposed_by: <RE-ResearchEngineer | Analyzer | human>
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+status: proposed  # proposed | promoted-to-experiment | rejected
+parent_run: null  # if this came from an Analyzer follow-up suggestion
+depth: 0          # follow-up depth from parent_run
+tags: [#proposal]
+derived_from_spec_hash: "a83fdb6c0bd3797f"
+---
+
+# Proposal: <short title>
+
+## Hypothesis
+
+<One sentence, falsifiable.>
+
+## Why now
+
+<What recent result, paper, or frontier observation prompted this.>
+
+- Parent run: <run_id> if applicable
+- Frontier: [[current_frontier]]
+- Paper: [[<hash9>-<slug>]] if applicable
+
+## Sketch of method
+
+<Bulleted high-level — not the full implementation.>
+
+## Predicted result
+
+<Parseable: `<metric> <op> <value>`. The full prediction list comes when the proposal is promoted to an experiment.>
+
+## Banned-pattern check
+
+<Walk the project's banned_experiments list. Confirm this proposal does NOT match any. If it would match, REFORMULATE — do not write an exception_request (there is no such mechanism per [[research_runner]] §10).>
+
+## Estimated cost
+
+- GPU-hours: <N>
+- Wall time: <N>
+
+## Decision
+
+<!-- Filled when promoted or rejected.
+- Promoted to experiment [[<hash9>-<slug>]] on <YYYY-MM-DD> by <agent>.
+- Rejected on <YYYY-MM-DD> because <reason>.
+-->

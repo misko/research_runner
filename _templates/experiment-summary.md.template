@@ -1,0 +1,69 @@
+---
+id: "<HASH9>"
+slug: <kebab-slug>
+project: <PROJECT_SLUG>
+project_type: <ml_training | data_generation | paper_recreation | benchmark_comparison>
+format_version: v1
+parent_experiments: []  # wikilinks: [[<hash9>-<slug>]]
+papers: []              # wikilinks to [[../../papers/<hash9>-<slug>]]
+tags: [#experiment-spec]
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+status: proposed  # proposed | running | analyzed | abandoned | superseded
+hypothesis: "<one-sentence falsifiable hypothesis>"
+success_criteria:
+  - "<metric_name> <op> <value> [at <condition>]"
+predictions:
+  - "<metric_name> <op> <value> [vs <baseline_ref>] [at <condition>]"
+prediction_rationale: "<one-paragraph reasoning>"
+banned_drift_check: pending  # set to 'passed' only after explicitly walking project banned_experiments list
+supersedes: null
+superseded_by: null
+derived_from_spec_hash: "a83fdb6c0bd3797f"
+---
+
+# <Experiment Title>
+
+## Context
+
+<Why this experiment, what motivated it. Wikilink parent experiments and current frontier.>
+
+- Parent: [[<hash9>-<slug>]] — <one-line summary>
+- Frontier: [[current_frontier]]
+
+## Literature
+
+<Wikilinks to relevant papers in [[../../papers/index]] with key quotes / implications.>
+
+- [[<hash9>-<slug>]] — <relevance>
+
+## Method
+
+<What changes vs baseline. List modified files. Pseudocode if non-trivial.>
+
+## Predictions
+
+<Pre-registered, parseable per research_runner §3.5. Same as frontmatter `predictions` but with reasoning.>
+
+## Runs
+
+<!-- Auto-appended by Analyzer; one entry per run.
+### Run <run_id>
+- Date: <YYYY-MM-DD>
+- Backend: <local | slurm | ...>
+- Status: done | error | killed
+- Headline: <metric>=<value>
+- Observations: ...
+-->
+
+## Results discussion
+
+<!-- Written by Analyzer after experiment is complete.
+Did the hypothesis hold? What surprised us? One-sentence headline takeaway.
+-->
+
+## Follow-ups
+
+<!-- Child experiment wikilinks added by Analyzer.
+- [[<hash9>-<slug>]] — <hypothesis>
+-->

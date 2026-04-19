@@ -1,0 +1,9 @@
+{
+  "_comment": "Immutable: captures the reference paper's reported numbers. Audit refuses any modification on experiment branches.",
+  "paper": "[[<hash9>-<slug>]]",
+  "headline": 1.0,
+  "metrics": {
+    "perplexity": 27.3,
+    "bleu": 27.5
+  }
+}

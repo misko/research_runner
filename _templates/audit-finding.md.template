@@ -1,0 +1,33 @@
+---
+audit_id: "<YYYYMMDD>-<target>"
+audit_date: "<YYYY-MM-DD>"
+phase: 1  # 1 = deterministic, 2 = LLM Auditor swarm
+target: <wikilink to audited artifact>
+format_file: <wikilink to *_format.md>
+format_version: v1
+critical_count: 0
+warn_count: 0
+tags: [#audit-finding]
+derived_from_spec_hash: "a83fdb6c0bd3797f"
+---
+
+# Audit: <target>
+
+## Findings
+
+| Rule | Severity | Path | Message | Suggested Fix |
+|------|----------|------|---------|---------------|
+| <format.md§N> | CRITICAL | <path> | <message> | <fix> |
+| <format.md§N> | WARN     | <path> | <message> | <fix> |
+
+## Resolution
+
+<One paragraph on how to clear the CRITICAL findings, or note that the artifact has been quarantined per [[research_runner]] §9.>
+
+## Cleared by
+
+<!-- Filled when CRITICAL findings are resolved.
+- Date: <YYYY-MM-DD>
+- By: <agent or human>
+- Resolution: <commit/edit/...>
+-->

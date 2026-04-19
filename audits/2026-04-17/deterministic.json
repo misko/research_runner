@@ -1,0 +1,27 @@
+{
+  "audit_date": "2026-04-17",
+  "audit_at": "2026-04-17T22:56:10Z",
+  "phase": 1,
+  "scope": "all",
+  "audits_run": [
+    {
+      "audit": "paper_format",
+      "papers_root": "/home/mouse9911/gits/research_runner/papers",
+      "papers_audited": 0,
+      "critical_count": 0,
+      "warn_count": 0,
+      "findings": []
+    }
+  ],
+  "summary": {
+    "total_critical": 0,
+    "total_warn": 0,
+    "by_kind": {
+      "paper_format": {
+        "runs": 1,
+        "critical": 0,
+        "warn": 0
+      }
+    }
+  }
+}

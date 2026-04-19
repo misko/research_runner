@@ -1,0 +1,58 @@
+---
+id: "<HASH9>"
+title: "<Paper Title>"
+authors: [<Last1>, <Last2>, ...]
+year: <YYYY>
+venue: <NeurIPS | ICML | ICLR | arXiv | ...>
+url: <https://arxiv.org/abs/...>
+keywords: [<keyword1>, <keyword2>, ...]
+projects: []
+cites_internal: []
+cited_by_internal: []
+implementations: []
+tags: [#paper]
+created: <YYYY-MM-DD>
+updated: <YYYY-MM-DD>
+derived_from_spec_hash: "70459c106dfb3b95"
+---
+
+# <Paper Title>
+
+## Summary
+
+<One to three sentences: what this paper is about and why it matters.>
+
+## Key contributions
+
+- <Contribution 1>
+- <Contribution 2>
+- <Contribution 3>
+
+## Relevance to our projects
+
+<For each entry in `projects` frontmatter, one paragraph: how the paper informs that project, with section numbers if useful.>
+
+- [[<project-slug>]] — <how this paper relates>
+
+## Internal citations
+
+<For each entry in `cites_internal`, where this paper references it.>
+
+- [[<hash9>-<slug>]] — <referenced in §X for ...>
+
+## Cited by
+
+<For each entry in `cited_by_internal`, where the citing paper references this one. Initially empty; updated as new papers are ingested.>
+
+- [[<hash9>-<slug>]] — <cited in their §X>
+
+## Open questions
+
+<What this paper doesn't answer that we'd like to know. Optional but recommended.>
+
+- <Question 1>
+- <Question 2>
+
+## Notes
+
+<Free-form: quotes (≤2 sentences each), diagrams linked to `notes/`, critiques. Optional.>
